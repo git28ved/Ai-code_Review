@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-950 text-slate-100 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(79, 70, 229, 0.08), transparent);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500
+           text-white font-semibold text-sm transition-all duration-200
+           shadow-lg shadow-brand-900/40 hover:shadow-brand-700/40
+           hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
+           bg-surface-800 hover:bg-surface-700 border border-surface-700 hover:border-surface-600
+           text-slate-200 font-semibold text-sm transition-all duration-200
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           text-slate-400 hover:text-slate-100 hover:bg-surface-800
+           text-sm font-medium transition-all duration-150;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           text-red-400 hover:text-red-300 hover:bg-red-950/40 border border-transparent
+           hover:border-red-800/40 text-sm font-medium transition-all duration-150;
+  }
+
+  /* ── Cards ───────────────────────────────────────────────────── */
+  .card {
+    @apply bg-surface-900/80 border border-surface-800 rounded-2xl
+           backdrop-blur-sm shadow-xl shadow-black/30;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-brand-700/50
+           hover:shadow-brand-900/20 hover:-translate-y-0.5 cursor-pointer;
+  }
+
+  /* ── Form elements ───────────────────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl bg-surface-800 border border-surface-700
+           text-slate-100 placeholder-slate-500 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-300 mb-1.5;
+  }
+
+  /* ── Badges ──────────────────────────────────────────────────── */
+  .badge-high {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold
+           bg-red-950/60 text-red-400 border border-red-800/50;
+  }
+
+  .badge-medium {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold
+           bg-amber-950/60 text-amber-400 border border-amber-800/50;
+  }
+
+  .badge-low {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold
+           bg-emerald-950/60 text-emerald-400 border border-emerald-800/50;
+  }
+
+  .badge-info {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold
+           bg-blue-950/60 text-blue-400 border border-blue-800/50;
+  }
+
+  /* ── Section headings ────────────────────────────────────────── */
+  .section-title {
+    @apply text-lg font-semibold text-slate-100 flex items-center gap-2;
+  }
+
+  /* ── Skeleton loader ─────────────────────────────────────────── */
+  .skeleton {
+    @apply bg-surface-800 rounded-lg animate-pulse;
+  }
+
+  /* ── Scrollbar ───────────────────────────────────────────────── */
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { @apply bg-surface-900; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-surface-700 rounded-full; }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+}
